@@ -4,4 +4,20 @@
 gem 'rails_observatory'
 ```
 
-2.
+2. Run RedisStack
+
+```shell
+$ docker run -d --name redis-stack -p 6379:6379 -p 8001:8001 redis/redis-stack:latest
+```
+Note, RedisStack includes an excellent UI for browsing through your redis instance if you're interested in that kind of thing.
+
+3. Mount the engine
+
+```ruby
+#config/routes.rb
+mount RailsObservatory::Engine => "/observatory"
+```
+
+4. Visit the web UI
+
+Open a browser window and visit http://localhost:3000/observatory.  You're set! 🥳 
