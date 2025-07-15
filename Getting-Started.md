@@ -17,6 +17,7 @@ Note, RedisStack includes an excellent UI for browsing through your redis instan
 #config/routes.rb
 mount RailsObservatory::Engine => "/observatory"
 ```
+Note: For a production setup, you'll want to run this separate from your application, so you can monitor it even if it goes down!
 
 4. Visit the web UI
 
