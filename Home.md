@@ -1,1 +1,1 @@
-Welcome to the rails_observatory wiki!
+Rails Observatory hooks into [ActiveSupport::Notifications](https://api.rubyonrails.org/classes/ActiveSupport/Notifications.html) with [RedisStack](https://redis.io/docs/about/about-stack/) to provide a simple way to observe what is happening your Rails app, without costly SaaS products.
