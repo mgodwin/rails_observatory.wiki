@@ -22,3 +22,23 @@ Note: For a production setup, you'll want to run this separate from your applica
 4. Visit the web UI
 
 Open a browser window and visit http://localhost:3000/observatory.  You're set! 🥳 
+
+
+## Dispatching Custom Metrics
+
+Rails Observatory can also track custom metrics via manual ActiveSupport::Notification calls:
+```
+ActiveSupport::Notification.instrument('mycode.myapp') do
+  # your code
+end
+
+# => This is automatically captured and stored in traces & available in Rails Observatory
+```
+
+Or you can use the api to manually submit custom metrics:
+
+```
+RailsObservatory.timing(...) # => This will be sent to Redis
+RailsObservatory.record_occurrence(...) # => 
+```
+
