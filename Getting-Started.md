@@ -27,7 +27,8 @@ Open a browser window and visit http://localhost:3000/observatory.  You're set! 
 ## Dispatching Custom Metrics
 
 Rails Observatory can also track custom metrics via manual ActiveSupport::Notification calls:
-```
+
+```ruby
 ActiveSupport::Notification.instrument('mycode.myapp') do
   # your code
 end
@@ -37,7 +38,7 @@ end
 
 Or you can use the api to manually submit custom metrics:
 
-```
+```ruby
 RailsObservatory.timing(...) # => This will be sent to Redis
 RailsObservatory.record_occurrence(...) # => 
 ```
