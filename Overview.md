@@ -1,9 +1,0 @@
-Rails Observatory is built ontop of Redis and ActiveSupport::Notification.  It allows for low-latency metrics tracking across any number of servers.  It's designed to show you what's happening in your application without needing an expensive third-party SaaS platform or to understand the intricacies of tools like: StatsD, Grafana, Influx or many of the other build-your-own solutions.  While many of those tools are fantastic options, they often require a substantial amount of time to setup, and you have to rebuild the same charts/graphs for every application.  
-
-**Rails Observatory is designed to a fast drop-in visualization tool that requires almost no configuration so you can spend more time on your app and less time on observability.**
-
-## Why Redis?
-
-Redis is an in-memory datastore that has proven it's ability to scale and recently has had a number of very useful tools added to support being used as a datastore for observability: TimeSeries, Full Text Search, JSON documents, etc.
-
-There's been a push in the Rails community since 2023/24 towards dropping Redis as a dependency for your apps, e.g. SolidQueue/Cache.  While I agree with having a single datastore for your core app is attractive, something about putting your metrics data in your main datastore doesn't quite feel right.  The needs of your metrics are often quite different than the needs of your core application data, in addition to SQL not necessarily being the most effective datastore for time series... I opted to go the route of using Redis.  Should you want to use a different datastore, there's a lot of other great alternatives that have been popping up over the past few years, which I've tried to list here (TODO).
